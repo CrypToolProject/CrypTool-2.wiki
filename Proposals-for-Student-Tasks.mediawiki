@@ -1,4 +1,4 @@
-== Open tasks ==
+== Tasks ==
 
 This page lists open tasks which can be performed by students with no previous experience with CrypTool 2 (CT2). The proposed tasks are grouped into the following categories:
 
