@@ -1,0 +1,220 @@
+== Open tasks ==
+
+This page lists open tasks which can be performed by students with no previous experience with CrypTool 2 (CT2). The proposed tasks are grouped into the following categories:
+
+* '''Thesis''' 
+** tasks which may be suitable for a bachelor or master thesis.
+* '''Project''' 
+** tasks which probably require an effort of a couple of weeks, but which do not qualify as a thesis topic. Tasks may be combined to a single project if one task proves to be less comprehensive than expected.
+
+''Note: For all tasks the CT2 team has more detailed information if a student or an advisor from another university is interested to take over a task. Writing a thesis includes the online help in CT2 (at minimum English) and templates for CT2.'' 
+
+''As introduction to CT2 development, please have a look at our development video series on YouTube: https://www.youtube.com/watch?v=YaSd_4t19nk&list=PLMuvAbyIl0PTTfPE2VhJ9PZ6qlOG0MMaX
+
+''We are always happy to get further suggestions (maybe from your own research)''
+
+
+=== Thesis ===
+# Implement a Framework for Symmetric Cryptanalysis in CT2: This includes
+#* attack key schedule of stream#* and blockciphers
+#* slide attacks on blockciphers (at least against all general Feistel type ciphers and Treyfer)
+#* How should such a framework be designed to fit into CT2 and to enable other developers to easily add further attack plugins?
+# Cipher Builder
+#* create a component which allows to build modern ciphers out of standard components (like S-box, permutation)
+#* this could, for instance, visualize Feistel networks
+#* a start is to create (simple) SPN ciphers; later, extended to more complex ciphers
+# Modern Cryptanalysis: Visualization of Differential Cryptanalysis (DCA) of SDES and FEAL
+#* also possible on fcrypt by Wobst
+#* the ciphers are already implemented in CT2
+#* build on top of the existing DCA framework (Bender)
+# Modern Cryptanalysis: Visualization of Linear Cryptanalysis of SDES and FEAL
+# Modern Cryptanalysis: Visualization of Slide Attacks of SDES and FEAL 
+# Integer Linear Programming (ILinProg)
+#* after creating a model for symmetric cryptanalysis and transfering it
+# Implement SAT Cryptanalysis
+#* exhaustive pre-work exists (Brandi)
+# LFSR-Analyzer
+# Breaking RSA OAEP with Manger’s attack
+#* http://iacr.org/archive/crypto2001/21390229.pdf
+#* Falko Strenzke: Manger’s Attack revisited, 2010
+#* https://github.com/anderspkd/manger-cca-rsa-oaep-demo
+#* https://github.com/kudelskisecurity/go-manger-attack
+# Implement Cryptanalysis of Visual Cryptography
+#* involve Nüsken (Schülerkrypto Bonn) for further material on that topic
+# Implement Visual Cryptanalysis: Cipher Dags (Bernstein)
+# Implement Quantum Algorithms from NIST Competition (Valence, Schrottenloher, Brands, ...)
+#* https://csrc.nist.gov/projects/post-quantum-cryptography
+# Implement Attack on ElsieFour (start with reduced version)
+#* https://eprint.iacr.org/2017/339.pdf
+# Implement Key Recovery Attack for 10-Rounds AES
+# Implement DROWN Attack
+#* http://pwnies.com/winners/
+# Visualize the Off-the-Record (OTR) Messenger Protocol 
+# Visualize the Crypto Protocol of the Messenger Signal (Axolotl Ratchet)
+#* https://en.wikipedia.org/wiki/Signal_Protocol
+# Machine Learning and Cryptology: Implement Analysis of Ciphers with Neural Networks or Artificial Intelligence
+#* For the later see [http://www.codeproject.com/KB/recipes/aforge_neuro.aspx here] and [http://www.codeproject.com/KB/game/AI_Life.aspx here] 
+#* [https://www.cs.rit.edu/~ark/students/kj4401/index.shtml, here (May 2018)]. 
+# Align Factorization Algorithms/Methods Already Existing in CT2
+#* factorizer component (only brute-force, works)
+#* quadratic sieve component (GUI made by Rech; uses msieve as library, works well)
+#* NFS factorizer component (Inigo started to build it; uses yafu, partially works)
+#* General Number Field Sieve component (started by Rech, uses msieve.exe, partially works)
+#* --> Goal: ONE component (called Factorizer) that contains all methods (components) mentioned above
+# Distributed Factorization using CrypCloud
+# Cayley-Purser-Algorithmus und its Analysis
+#* implement this algorithm which was awhile discussed in 1999 as an RSA alternative
+# Achievement System for CT2
+#* based on tasks users have to fulfill
+#* achievement points are awarded to them
+#* create a global best list
+#* example: achievement system in World of Warcraft
+# Implement all Major Algorithms on Permutations
+#* see [http://www.codeproject.com/KB/recipes/Combinatorics.aspx 1] and [http://www.codeproject.com/KB/recipes/permute.aspx 2]. This discusses the six major types of combinatorial collections with examples and formulas for counting. Expands with a C# generics-based set of classes for enumerating each meta-collection.
+# Any hash function from [http://csrc.nist.gov/groups/ST/hash/sha-3/index.html SHA-3 contest], for the weak ones preferably with an attack sample ([http://ehash.iaik.tugraz.at/wiki/The_SHA-3_Zoo overview]) -#* e.g. MD6 implementation [http://thor.info.uaic.ro/~fltiplea/CC/MD6.pdf (Spec)]
+# Implement the current status of cryptanalysis against hash algorithms
+#* show the effectiveness against weak or weakened (reduced) algorithms (explain collision resistance, 1st and 2nd pre-image)
+#* breaking MD4 On-the-fly
+#* https://fortenf.org/e/crypto/2017/09/10/md4-collisions.html
+#* attacks on MD5 and SHA-0 of Crypto 2004
+#* How much faster are you when you find structural weaknesses in hash algorithms than when you do BF?
+# Pre-Image Attacks on Arbitrary Hash Functions
+#* brute-force
+#* dictionary (rule-based)
+#* inspired by "John the Ripper"
+# Visualize Hash Functions (e.g. SHA1) in a Modern Way
+#* not only the sensitivity and changes at the resulting hash value, but all changed bits after each step or round
+#* visualize Merkle-Damgard construction
+#* see [https://archive.vn/20130126104651/http://www.irelandboinc.com/projects/40-projects/112-sha-1-collision-search-graz here] 
+# Implement Further Codes and Classical Ciphers, their According Cryptanalysis, and Assess their Strength
+#* Straddling Checkerboard
+#* Ché Guevara
+#* Baconian
+#* T9 ("mobile phone code")
+#* Josse's Code (Remi Geraud presented this in Uppsala 2018)
+#* Chaocipher
+#* and more ...
+# A Generic Heuristic Analyzer for Classic Algorithms (like the KeySearcher)
+# Distributed Cryptanalysis of the Enigma Machine using CrypCloud
+# Implement the Full Cryptanalysis Toolbox Used to Crack Simon Singh's Contest
+#* only implement what is not already there in CrypTool
+#* see [http://codebook.org/codebook_solution.html How We Cracked the Code Book Ciphers] by Fredrik Almgren, Gunnar Andersson, Torbjörn Granlund, Lars Ivansson, Staffan Ulfberg
+# Ciphertext-only Analysis of the Hill Cipher: Limits and Possibilities
+# Visualize Different Steganography Methods 
+#* [http://en.wikipedia.org/wiki/Steganography steganography] 
+#* ([http://www.codeproject.com/useritems/Visual_Cryptography.asp Example]) 
+#* Done: text steganography, image steganography (LSB, BPCS)
+#* Open: music steganography, "other" text and image steganography methods
+# Implement Current Real Cryptanalytical Successes like RFID, WLAN, MiFare, Crypto1, A5/1 
+#* for more details on the cryptoanalytical successes read the proceedings of current conferences, e.g. see [http://lasecwww.epfl.ch/~vaudenay/ here].
+# Cracking the Weak Encryptions in the VIM Editor
+#* using them makes vim to warn: "Using a weak encryption method"
+#* this happens for the two encryption modes 'zip' and 'blowfish'  
+# Identity-Based Encryption (IBE) According to C. Cocks, Based on Quadratic Residues
+#* implement and analyze
+# NTRU
+#* implement and analyze parallel signatures; already broken 
+#* http://www.heise.de/newsticker/meldung/Neues-Kryptosystem-soll-digitales-Signieren-beschleunigen-Update-848426.html
+# McEliece
+#* implement and analyze
+# Import and Export of Cryptographic Keys in PKCS!#8 and X.509 formats
+#* show differences between PGP and S/MIME and conclude how many methods are interoperable
+#* a standalone Java program exists which can be build upon
+#* http://www.codeproject.com/KB/security/BlockCiphers.aspx
+#* http://www.codeproject.com/KB/security/PKCS12.aspx
+#* http://www.codeproject.com/KB/cpp/X509Certificate.aspx
+#* http://www.codeproject.com/KB/security/csstreamcipher.aspx
+#* http://www.codeproject.com/KB/security/RSAEncryption.aspx
+#* http://www.codeproject.com/KB/security/Secret_Key_Encrption.aspx
+#* This can be build in either CT2 or JCT.
+#* Optional: Years ago, it was not possible to create certificate chains using .net methods (we used BouncyCastle for CrypCloud); Check, if now possible
+# GPU Against Classic and Modern Symmetric Cryptographic Methods
+#* for this our didactic instruction "Cryptanalysis of classical ciphers using modern GPUs and CUDA" can be used
+# Investigate the robustness of primality tests using
+#* Martin R. Albrecht, Jake Massimo, Kenneth G. Paterson, and Juraj Somorovsk: "Prime and Prejudice: Primality Testing Under Adversarial Conditions"
+#* https://eprint.iacr.org/2018/749.pdf
+# Fried, Gaudry, Heninger, and Thomé: "A kilobit hidden SNFS discrete logarithm computation"
+#* examine this construction and try to find out whether established procedures have been tampered with. Look for approaches to determine / identify them. This has come to be known as the "marked prime numbers" which are used in computing a discrete logarithm.
+#* implement a visualization of "Biased Primes"
+#* implement procedures (SNFS)
+#* For the didactic purposes in CrypTool you can work with a shorter key length than in the specified paper.
+#* https://eprint.iacr.org/2016/961
+#* https://arxiv.org/abs/1610.02874
+#* https://www.heise.de/newsticker/meldung/Gezinkte-Primzahlen-ermoeglichen-Hintertueren-in-Verschluesselung-3347585.html
+#* Requirement: discrete math and attention of at least one number theory lectures
+# Steven Galbraith, Jake Massimo, and Kenneth G. Paterson: "Safety in Numbers: On the Need for Robust Diffie-Hellman Parameter Validation"
+# ROCA
+#* Svenda et al.: "The Return of Coppersmith's Attack: Practical Factorization of Widely Used RSA Moduli"
+#* https://www.semanticscholar.org/paper/The-Return-of-Coppersmith%27s-Attack%3A-Practical-of-Nemec-S%C3%BDs/0b978f224b8520c8e3d9b2eb55431262fcb16c05
+#* https://www.semanticscholar.org/paper/Vulnerability-of-RSA-Algorithm-Markelova/600751e773c3216d73199675b577d823395df10f
+#* https://www.semanticscholar.org/paper/Embedding-asymmetric-backdoors-into-the-RSA-key-Markelova/d017dc8cdc1eb572021f41e42bf0a2a58430b273
+#* https://crocs.fi.muni.cz/public/papers/rsa_ccs17
+#* https://github.com/crocs-muni/roca
+# Daniel Shumow: "Incorrectly Generated RSA Keys: How To Recover Lost Plaintexts"
+#* investigate the potential for incorrectly generated RSA keys in the key-generation algorithm
+#* https://eprint.iacr.org/2020/1059
+
+
+=== Project ===
+# Morse Code Audio Decoder: in the existing morse code component, create an input for audio data that converts morse sounds back to digital data
+# Multiplex cipher: merge Cylinder Cipher component and M-138 component and create a common Multiplex Cipher component (including M-94, Bazerie, and M-138)
+# HexEditor (#11)
+# TextEditor (add syntax highlighting to TextInput and TextOutput) ([http://www.codeproject.com/KB/edit/AvalonEdit.aspx AvalonEdit])
+# Enhance the frequency test with a tabular presentation (similar to CT1) and a comparative feature: two text-inputs should be compared, the primary one is displayed as a chart, and the color of each bar is green if it matches the second input and red if not (and the entire color-span inbetween for matching values from good to bad). In case no secondary input is provided, standard english or german should be used for comparision
+# Fuzzy string search ([http://www.codeproject.com/KB/recipes/fuzzysearch.aspx Example], [http://en.wikipedia.org/wiki/Fuzzy_string_searching Wikipedia])
+# Enhance existing WordPatterns plugin
+#* multiple word search with one TextInput (split words at whitespace)
+#* enter max match number
+#* enter pattern in number format (like 1-2-2-1)
+#* add filter function (see Borland C++ tool)
+#* save last input words and propose them to user
+#* improve performance
+#* support wildcard (*)
+# Statistical tests for randomness (see [http://csrc.nist.gov/groups/ST/toolkit/rng/stats_tests.html NIST]), maybe a new random number generator (see [https://www.cryptool.org/trac/CrypTool2/browser/trunk/CrypPlugins/RandomInput/RandomInput.cs existing one] first), see also [http://www.codeproject.com/KB/cs/Randomgenerationframework.aspx 1], [http://www.heise.de/ct/09/02/links/172.shtml 2], [http://von-und-fuer-lau.de/random-tools.html 3], [http://www.stat.fsu.edu/pub/diehard/ 4], [http://www.phy.duke.edu/~rgb/General/dieharder.php 5], [http://www.iro.umontreal.ca/~simardr/testu01/tu0#html 6], [http://files.sahuconsulting.com/gmp-win32-bin/gmp-4.2.1-win32-bin-vcr8-full.zip 7]
+#* partially done
+# Man-in-the-Middle-Plugin to modify traversing data
+#* visualize Diffie-Hellman protocol with MitM
+#* see existing BB84 template with eavesdropper
+# Extend StringOperations component with annagramming function
+#* could be used for manual attacking transposition ciphers
+#* Input string is annagrammed and all resulting annagrams are outputted as String[] 
+#* good introduction task for new students/workers on CT2 
+# Implement special crypto algorithms/methods/protocols
+#* Vanish – adds date of expiry to texts (http://www.tecchannel.de/sicherheit/news/2020629/vanish_texte_mit_ablaufdatum_versehen/, (http://www.pressetext.de/news/090722009/vanish-software-versieht-text-mitablaufdatum/, http://www.tomshardware.de/Vanish-Washington-E-Mail-Posting,news-243177.html)
+#* Everything from ECRYPT
+#* probabilistic methods, e.g. Blum-Goldwasser (block ciphers incl. integrity checks, overview, partially patented?)
+#* Homomorphic methods (HELib IBM)
+#* FairplaySPF-Framework (paus.annika on CAST 2009)
+#* HaunHash of Massierer: Provably secure crypto hash function
+# Establish ACA compatibility
+#* Implement all ciphers defined by the ACA (see https://www.cryptogram.org/resource-area/cipher-types/)
+#* Implement all according key generation methods
+#* We have implementations for all ciphers in Python (see CANN project)
+
+=== Finished tasks (selection) ===
+
+# ArrayIndexer (retrieve one object via numeric index from an array): Christian Arnold, Uni Due
+# LengthOf (get length of string or array): Christian Arnold, Uni Due
+# Check whether the [http://cryptool2.vs.uni-due.de/index.php?page=33&lm=3 plugin templates] work: Matthäus Wander, Uni Due
+# Create plugin similar to Substring (or enhance Substring) which cuts CryptoolStream and/or byte[] (see CRC32-sample for usage scenario): CT2 Team Transposition, Uni Due
+# Create ButtonTrigger plugin which fires a bool output when user clicks a buttonj: CT2 Team Transposition, Uni Due
+# Create regular expression plugin(s), for example match and replace (see System.Text.RegularExpressions): CT2 Team Transposition, Uni Due
+# Combine Stream/String converters (add byte[] type): CT2 Team Distributed Cryptanalysis, Uni Due
+# Create all cost functions used in enigma as plugins (i.e. entropy, log2-trigrams..): CT2 Teams Distributed Cryptanalysis & Transposition, Uni Due
+# MD5 collider: Holger Pretzsch, Uni Due
+# Nihilist: Fabian Enkler
+# Vigenère-Autokey: Dennis Nolte, Uni Due
+# Concept for (semi-)automatic plugin testing: Matthäus Wander, Uni Due
+# Network sniffer (#32): Matthäus Wander, Uni Due
+# Full Internationalization / Localization (#127): Sven Rech, Armin Krauss
+# Lorenz SZ42 encryption: Implement and analyze. Integrate in CT2 a C# version of the ADA code of the winner from [http://www.codesandciphers.org.uk/cevent.htm here]. Assigned to: Wilmer Daza
+# Visualization and advanced cryptanalysis of Enigma: Julian Weyers
+# Implement a Navajo-Code component: This is basically a substitution component wich substitutes words from English with the corresponding Navajo words. For words which are not in the Navajo-Dictionary use spelling, i.e. substitute each letter with the corresponding Navajo-codeword. Additionally, the component should also try to parse Navajo-code language and translate back to English. See [http://www.history.navy.mil/faqs/faq61-4.htm Navajo-Code Talker's dictionary] for more details. #* done by A. Wacker, Uni Kassel with the substitution component and a ``navajo codebook''
+# Implement a Morse-code component: translate letters forth and back to morse code: Nils Kopal, Uni Kassel
+# SIGABA encryption, visualization and cryptanalysis: Julian Weyers, Uni Due (not in the nightly build since quality assurance has to be done)
+# Diffie-Hellman visualization and analysis components.
+# Create new monoalphabetic analysis ([source:trunk/CrypPlugins/MonoalphabeticAnalysis/ current one] needs to be revised or rewritten from scratch). Should support any alphabet, e.g. [A-Z] or [A-Z0-9]
+# Measure password strength
+# Bar Code and Matrix Codes: implement and visualize them. Also analyze scanned bar codes. (implemented in Visual Encoder/Visual Decoder)
+# Cryptanalysis of the Turning Grille (done in JCT)
+# Describe and characterize the variants of [http://en.wikipedia.org/wiki/Digital_signature cryptographic signatures] and implement/visualize/document some of the them, like [http://en.wikipedia.org/wiki/Blind_signature blind signatures]. An extension could be to implement applications like electronic cash and voting systems to describe and implement them from a cryptanalytic perspective. 
