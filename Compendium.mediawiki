@@ -26,7 +26,7 @@ This is a list of terms that we (i.e. the developers) use within CrypTool 2. Som
 
 == I ==
 
- * Internal solution: non-public Visual Studio .sln file in →SVN trunk that is used to create the →nightly builds. Only core developers can modify it.
+* Internal solution: non-public Visual Studio .sln file in →SVN trunk that is used to create the →nightly builds. Only core developers can modify it.
 
 == J ==
 
@@ -36,7 +36,7 @@ This is a list of terms that we (i.e. the developers) use within CrypTool 2. Som
 
 == M ==
 
- * Model: term mostly used for the →WorkspaceManager model.
+* Model: term mostly used for the →WorkspaceManager model.
 
 == N ==
 
@@ -58,12 +58,11 @@ This is a list of terms that we (i.e. the developers) use within CrypTool 2. Som
 
 == S ==
 
- * Sample: Short for sample project and former name of →template
- * Setting:
-  1. Program setting that can be accessed in the settings tab (button at top right)
-  2. Plugin/component setting that is unique for each component instance in the →workflow. Can be currently accessed in the window pane on the right, and also in →WorkspaceManager within the component view (work in progress).
- * Startcenter: New welcome screen with quick links to the most important CT2 functions. Currently work in progress and implemented as an →editor (but does not handle any →workflows itself).
- * SVN: our repository for sourcecode and some documents. The trunk folder contains the main development line.
+* Sample: Short for sample project and former name of →template
+* Setting:
+*# Program setting that can be accessed in the settings tab (button at top right)
+*# Plugin/component setting that is unique for each component instance in the →workflow. Can be currently accessed in the window pane on the right, and also in →WorkspaceManager within the component view (work in progress).
+* Startcenter: New welcome screen with quick links to the most important CT2 functions. Currently work in progress and implemented as an →editor (but does not handle any →workflows itself).
 
 == T ==
 
