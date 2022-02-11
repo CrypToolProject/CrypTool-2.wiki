@@ -1,4 +1,4 @@
-= CrypTool 2 Plugin Developer Howto Checklist =
+= CrypTool 2 Plugin Developer HowTo Checklist =
 This document is intended for plugin developers who want to contribute a new plugin to CrypTool 2. Plugins implement a cryptographic algorithm or similar functionality. Please note that CrypTool 2 is an alive project - certain information here may not be up-to-date. Feel free to contact us, if you are missing something.
 
 All steps that should be done before the development process starts can be found in a very compact way at this page. But if youâ€™re developing your first plugin it is recommended to read the [source:/trunk/Documentation/PluginHowTo/HowToDeveloper.pdf Plugin Developer Manual] first.
