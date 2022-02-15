@@ -20,14 +20,14 @@ If you just start developing something for this project, you probably have a lot
 * [source:"/trunk/Documentation/CrypPluginTemplate/CrypTool 2 Plugin.zip" CrypTool Plugin Template] -- for use with Visual Studio 2019 ([source:/trunk/Documentation/CrypPluginTemplate/readme.txt Readme])
 * [[Compendium|Developer compendium]] with terms and definitions
 * Plugin Howtos:
-* Understand the [[IPluginHints|IPlugin Interface]]
-* How to define the [[AttributeUsage|Plugin Attributes]]
-* How to use the [[ICryptoolStreamUsage|ICryptoolStream Data Type]]
-* How to add an [[Documentation|XML User Documentation]]
-* How to add [[Internationalization|Multi-Language support]]
-* How to add your plugin to the [[Wizard]]
-* How to add a standard [[CrypAnalysisViewControl|analysis visualization to your plugin]]
-* General [[ProgrammingTips|programming tips]]
+** Understand the [[IPluginHints|IPlugin Interface]]
+** How to define the [[AttributeUsage|Plugin Attributes]]
+** How to use the [[ICryptoolStreamUsage|ICryptoolStream Data Type]]
+** How to add an [[Documentation|XML User Documentation]]
+** How to add [[Internationalization|Multi-Language support]]
+** How to add your plugin to the [[Wizard]]
+** How to add a standard [[CrypAnalysisViewControl|analysis visualization to your plugin]]
+** General [[ProgrammingTips|programming tips]]
 * [[FAQ|Frequently Asked Questions]]
 
 Information for core developers and administrators (advanced):
