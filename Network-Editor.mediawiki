@@ -1,0 +1,8 @@
+== Network Editor ==
+
+The '''NetworkEditor''' enables the user to register to the "CrypTool 2.0 Distributed Computing Platform". 
+To open the network editor, the user has to click on the Network Icon which is placed in the ribbon bar on the top of CrypTool 2.0.
+
+The following state diagram shows the view of a user using the network editor:
+
+[[]]
