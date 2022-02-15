@@ -8,9 +8,9 @@ Features:
 * Supports chunked streaming -- receivers can read and process data even if the sender has not finished writing
 
 See class documentation for more information:
-* [source:/trunk/CrypPluginBase/IO/ICryptoolStream.cs]
-* [source:/trunk/CrypPluginBase/IO/CStreamWriter.cs]
-* [source:/trunk/CrypPluginBase/IO/CStreamReader.cs]
+* [https://github.com/CrypToolProject/CrypTool-2/blob/main/CrypPluginBase/IO/ICryptoolStream.cs]
+* [https://github.com/CrypToolProject/CrypTool-2/blob/main/CrypPluginBase/IO/CStreamWriter.cs]
+* [https://github.com/CrypToolProject/CrypTool-2/blob/main/CrypPluginBase/IO/CStreamReader.cs]
 
 == How to use CStreamWriter ==
 
