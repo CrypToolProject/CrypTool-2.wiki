@@ -5,4 +5,4 @@ To open the network editor, the user has to click on the Network Icon which is p
 
 The following state diagram shows the view of a user using the network editor:
 
-[[]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/NetworkEditor_Statediagram1.png]]
