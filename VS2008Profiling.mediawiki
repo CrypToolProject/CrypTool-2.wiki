@@ -1,4 +1,4 @@
-If you'd like to optimize the performance of your code, you first need to identify the bottlenecks. It may work to realize some optimization hints in the dark (for example those noted in [[ProgrammingTips]]), but in most cases it's more effective to analyze first and then optimize where needed.
+If you'd like to optimize the performance of your code, you first need to identify the bottlenecks. It may work to realize some optimization hints in the dark (for example those noted in [[wiki:ProgrammingTips]]), but in most cases it's more effective to analyze first and then optimize where needed.
 
 To analyze the performance, you can use the build-in performance profiler of Visual Studio 2008 Team System. The Professional edition does not have a profile. Click in the Visual Studio menubar on ''Analyze -> Profiler -> New Performance Session''. A new window should open on the left side of your workspace: the ''Performance Explorer''. Right-click on ''Target'', select ''Add Target Project'' and choose ''CrypWin''. By default ''Sampling'' is chosen as measurement method which is ok in most cases.
 
