@@ -4,7 +4,7 @@ First, create (by using Visual Studio) a new xml file inside the C# project of t
 Select this xml file in the "Solution Explorer" and make sure, that its "Build Action" setting is set to "Resource".
 The following picture shows how this can look like:
 
-[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/SolutionExplorer.png?raw=true]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/SolutionExplorer.png]]
 
 Now, open the main C# sourcecode file of the component (i.e. the file which contains the class with the "PluginInfo" Attribute).
 Take a look at the PluginInfo Attribute. It looks like this:
