@@ -1,0 +1,4 @@
+Please enter any component which quality may be not high enough to get it into the Release/RC1 (and are currently in Nightly Build):
+
+* GNFS - general number field sieve
+* CrypTutorial video player
