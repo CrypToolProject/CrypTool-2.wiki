@@ -14,7 +14,7 @@ See class documentation for more information:
 
 == How to use CStreamWriter ==
 
-[[Image(source:/trunk/Documentation/ArchitectureAndDesign/CStream/CStreamWriter.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/CStreamWriter.png]]
 
 * Create an output property (e.g. called "OutputStream") with type ICryptoolStream.
 * In Execute() create a new CStreamWriter.
@@ -66,7 +66,7 @@ private void WriteOutput(string str)
 
 == How to use CStreamReader ==
 
-[[Image(source:/trunk/Documentation/ArchitectureAndDesign/CStream/CStreamReader.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/CStreamReader.png]]
 
 * Create an input property (e.g. called "InputStream") with type ICryptoolStream.
 * In Execute() call CreateReader() on that ICryptoolStream to get a new CStreamReader.
