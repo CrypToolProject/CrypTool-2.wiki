@@ -35,7 +35,6 @@ Information for core developers and administrators (advanced):
 
 == Software Design Documents ==
 
-* [[BuildSetup]] -- requirements of installer and automated build process on server
 * [[KeySearcher OpenCL]]
 * [[IPlugin Requirements]]
 * [[Network Editor]]
