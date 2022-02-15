@@ -11,7 +11,7 @@ Additionally it should be used as a platform for sharing information between the
 
 == Developer Guidelines and Howtos ==
 
-If you just start developing something for this project, you probably have a lot of questions how you should do this or that. That's why we put together some How-Tos and some guidelines. Naturally you'll start by installing an SVN client and trying to checkout our sources. All information in order to do so, you are going to find in our Plugin Developer Manual, see below.
+If you just start developing something for this project, you probably have a lot of questions how you should do this or that. That's why we put together some How-Tos and some guidelines. Naturally you'll start by installing a Git client and trying to checkout our sources. All information in order to do so, you are going to find in our Plugin Developer Manual, see below.
 * [https://www.youtube.com/playlist?list=PLMuvAbyIl0PTTfPE2VhJ9PZ6qlOG0MMaX] -- A video series on CrypTool 2 development
 * [https://www.cryptool.org/en/ct2-documentation How to start] -- Brief introduction
 * [source:/trunk/Documentation/PluginHowTo/HowToDeveloper.pdf Plugin Developer Manual] -- describes in detail how to retrieve the source code and create a new plugin
