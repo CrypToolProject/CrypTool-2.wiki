@@ -24,7 +24,7 @@ See class documentation for more information:
 * Call CStreamWriter.Close() when finished.
 * Best practice is to not care about disposal of writer.
 
-{{{
+```
 public class PluginA
 {
 	public ICryptoolStream OutputStream
@@ -48,11 +48,11 @@ public class PluginA
 		writer.Close();
 	}
 }
-}}}
+```
 
 ''' Note: ''' It is only possible to write single bytes or byte arrays to an ICryptoolStream. This means if other data types should be written the developer has to transform them to a byte array first. If for example a string should be written it needs to be decoded frist to bytes via an encoder. The following example shows a function that could be called with a string to write the correspondent byte array to an ICryptoolStream. So every time a string should be written this function can be called.
 
-{{{
+```
 #!cpp
 //global variables
 private Encoding encoding = Encoding.UTF8;	// shoose an encoding; UTF-8 or UTF-16 is recommended
@@ -62,7 +62,7 @@ private void WriteOutput(string str)
 {
 	outputStreamWriter.Write(encoding.GetBytes(str));
 }
-}}}
+```
 
 == How to use CStreamReader ==
 
@@ -75,7 +75,7 @@ private void WriteOutput(string str)
 * Beware of evaluating CStreamReader.Length: writer may not have finished writing to the stream, so the length may grow.
 * Best practice is to not care about disposal of reader.
 
-{{{
+```
 public class PluginB
 {
 	public ICryptoolStream InputStream
@@ -100,7 +100,7 @@ public class PluginB
 		}
 	}
 }
-}}}
+```
 
 == Hints for implementing lazy readers ==
 
