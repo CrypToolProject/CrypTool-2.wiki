@@ -23,7 +23,7 @@ When starting to externalize, you first need a resource file.
 If you don't already have one (which is the case for most plugin projects), you can create one by going to your project properties and choose the tab "Resources" on the left side.
 Then click on the appearing label to generate your resource file.
 
-[[Image(createResourceFile.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/CreateResourceFile.png]]
 
 In case a resource file should be used, it needs to be announced in the plugin's meta informations. This is done via the [https://www.cryptool.org/trac/CrypTool2/wiki/AttributeUsage#PluginInfoAttribute PluginInfoAttribute] through the first and optional parameter ''resourceFile''. In case of ArrayIndexer, ''resourceFile'' is "ArrayIndexer.Properties.Resources". The full path would be "Cryptool.Plugins.ArrayIndexer.Properties.Resources". But since the code runs within the "Cryptool.Plugins.ArrayIndexer" namespace, "ArrayIndexer.Properties.Resources" resolves to the same path. To give an example on how it will look like, the following code block shows ArrayIndexer's PluginInfoAttribute.
 
@@ -45,7 +45,7 @@ Go through all the code files of your project and watch out for strings you want
 
 For instance, I want to externalize the following string from the RSA class (I know I just said, that externalizing GuiLogMessages is not needed, but this is a very good example anyway):
 
-[[Image(codeExt1.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/CodeExt1.png]]
 
 First, what annoys us here, is the string concatenation. We don't want to externalize this as two separate strings, especially because it makes translating these strings harder.
 So we make use of the string.Format feature of .Net, by changing the code to the following:
@@ -58,11 +58,11 @@ As you see, we only have one string now, which will be much easier to translate,
 
 After that, we can externalize the string. Move your cursor over the string. Then simply press Ctrl+Shift+R. The following should happen:
 
-[[Image(codeExt2.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/CodeExt2.png]]
 
 Press enter (to choose the "Move to Resource..." feature). A ReSharper Dialog will open now:
 
-[[Image(codeExt3.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/CodeExt3.png]]
 
 You should take special care of the proposed name and the selected Resource file.
 The name can't contain special characters like whitespaces. It follows the same rules as variable name in .Net.
@@ -81,8 +81,8 @@ First you have to find out, in which namespace your resource class lies. Normall
 subnamespace "Properties".
 To make sure, that you grasp the right namespace, you can open the Resources.Designer.cs class. This is the automatically generated source file for accessing the resources (i.e. do not try to alter it).
 It should look like this:
-
-[[Image(XAMLExt1.png)]]
+                                                                               
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/XAMLExt1.png]]
 
 The red arrow indicates the location where you find the namespace you are searching for.
 So in the example, we know now, that our resource class (which is named "Resources") has the following path:
@@ -97,13 +97,13 @@ Immediately before the class declaration, set the attribute:
 ```
 Here, you should replace RESOURCECLASSPATH by the above obtained resource class path:
 
-[[Image(XAMLExt2.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/XAMLExt2.png]]
 
 Now your xaml file is ready to be externalized. Open the the .xaml file and watch out for all strings you want to externalize (Of course, you DON'T want to externalize things Attributes like "Name" or "Visiblity").
 
 Lets assume you want to externalize the following text attribute:
 
-[[Image(XAMLExt3.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/XAMLExt3.png]]
 
 Simply replace this by:
 ```
@@ -113,7 +113,7 @@ Now instead of setting the string "Encryption" directly, XAML gets the string fr
 So you have to create a new entry in your resource file with the key "Encryption" and the value "Encryption" (of course again you must take care that your key does not contain special characters. So when externalizing the string "Hello World", the key can be named something like "Hello_World")
 You can do this by opening your project settings and clicking the "Resources" tab. It shows you all entries. Simply add your new one:
 
-[[Image(XAMLExt4.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/XAMLExt4.png]]
 
 === Externalizing metainformation strings ===
 By metainformations, I mean those strings, that are passed to CrypWin passively by attributes (e.g. the name and description of the plugin).
@@ -132,12 +132,12 @@ Furthermore, we replaced the caption and tooltip parameter by keys in the resour
 
 Consequently, you have to add two new entries into your resource file:
 
-[[Image(MetaExt1.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/MetaExt1.png]]
 
 Now you can replace all other meta information strings with resource keys.
 For instance, if we want to externalize the name and description of the InputText plugin input:
 
-[[Image(MetaExt2.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/MetaExt2.png]]
 
 Change the attribute to:
 ```
@@ -150,12 +150,12 @@ and create two new corresponding entries in the resource file.
 When you have externalized all strings, you can start translating them.
 Let's assume that your resources file is located in Properties -> Resources.resx:
 
-[[Image(translating1.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/translating1.png]]
 
 Copy the Resources.resx file and paste it into the properties "directory" again (You have to use CTRL+C and CTRL+V for this).
 Now rename the copy to "Resources.de.resx" ('''do not use de-DE'''). This will be the resourcefile for the german translation:
 
-[[Image(translating2.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/translating2.png]]
 
 Open this new file. But not by simply clicking on it, but by pressing F7. This opens the resource file in a code view.
 Scroll down and you will see all strings to translate. Those strings that aren't translated yet are shown gray by ReSharper.
@@ -168,12 +168,12 @@ When you already translated your plugin project, but added new strings to it and
 Of course, you can simply copy them over by hand. But ReSharper gives you a much more convenient possibility:
 Open Resources.resx in code mode (i.e. by pressing F7) and scroll to the new externalized string.
 
-[[Image(translating3.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/translating3.png]]
 
 As you can see, ReSharper underlines all entries that are not overriden in the german resource file.
 
 Now press ALT+Return, which will open the ReSharper menu. Choose "Override X in German" 
 
-[[Image(translating4.png)]]
+[[https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/translating4.png]]
 
 Now you have the corresponding entry in the german resource file.
