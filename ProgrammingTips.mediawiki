@@ -6,7 +6,7 @@
 
 * Avoid using IndexOf(...) in loops. It's a quite costly operation.
 * Avoid using exceptions for normal program flow. Exceptions shall be used for (exceptional) error conditions. Do not use exceptions for your regular program control (as additional return point or similar).
-* [[VS2008Profiling Profile your application with VS 2008 Team System]] (similar to VS2010 Ultimate).
+* [[VS2008Profiling]] Profile your application with VS 2008 Team System (similar to VS2010 Ultimate).
 * Set unneeded static or member variables to null. In most situations the GC knows by itself how to clean up data. However when you keep references in static or member variables, it can't see that the data is unused.
 * Avoid editing strings in loops. String objects are immutable which means that each change requires the instantiation of a new object. Use StringBuilder instead.
 
