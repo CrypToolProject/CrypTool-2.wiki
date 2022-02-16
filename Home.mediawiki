@@ -6,7 +6,6 @@ Additionally it should be used as a platform for sharing information between the
 
 == Project Organisation ==
 
-* [[Participate]]
 * [[Proposals-for-Student-Tasks|Proposals for student tasks]]
 
 == Developer Guidelines and Howtos ==
