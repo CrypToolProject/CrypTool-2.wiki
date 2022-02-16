@@ -41,7 +41,6 @@ Information for core developers and administrators (advanced):
 * [[Network Editor]]
 * [[WorkspaceManager]] (view)
 * [[WorkspaceManagerModel]] (data model and execution logic)
-* [[CrypTutorials]] (the editor/video player for cryp tutorial videos)
 
 == Quality Assurance ==
 
