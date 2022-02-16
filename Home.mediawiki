@@ -46,7 +46,6 @@ Information for core developers and administrators (advanced):
 * [[Testing|Testing plugins and samples]]
 * [[VS2008Profiling|Visual Studio Profiling]] -- how to use VS profiling to find performance and memory leaks
 * [[PluginRequirements|Plugin requirements]] -- requirements your plugin must fulfill in order to be included in the stable release
-* [[Online Documentation Update 2011]]
 * [[ComponentRC1Discussion|Discussion: Components which should NOT come into RC1/Release]]
 
 == User Information ==
