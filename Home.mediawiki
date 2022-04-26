@@ -50,3 +50,6 @@ Information for core developers and administrators (advanced):
 
 == User Information ==
 * [[CommandLineArgs|Command line arguments]]
+
+== Server administration ==
+* [[Create an Ubuntu Service for the CrypToolStore server]]
