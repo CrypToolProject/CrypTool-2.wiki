@@ -52,4 +52,5 @@ Information for core developers and administrators (advanced):
 * [[CommandLineArgs|Command line arguments]]
 
 == Server administration ==
+Some useful notes and articles with respect to server administration, e.g. with CrypToolStore server.
 * [[Create an Ubuntu Service for the CrypToolStore server]]
