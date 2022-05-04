@@ -35,6 +35,7 @@ Information for core developers and administrators (advanced):
 
 == Software Design Documents ==
 
+* [[Build Instructions]]
 * [[KeySearcher OpenCL]]
 * [[IPlugin Requirements]]
 * [[Network Editor]]
