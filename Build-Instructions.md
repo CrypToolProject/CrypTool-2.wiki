@@ -24,3 +24,13 @@ Now, CT2 is being cloned from the repository. Depending on your local Internet c
 
 ## Build CrypTool 2 Using Visual Studio
 
+First, double click in the cloned CT2 repository folder on the "CrypTool 2.sln" to open it with Visual Studio. When Visual Studio finished loading, you can build and run CT2:
+
+![build_ct2.png](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/build_ct2.png)
+
+First, click on the "Debug" text (red number 1) to change between "Debug" mode and "Release" mode. Keep in mind, that only debug mode allows easy debugging of CT2 while it is being executed, but it is slow. To get a good performance, change to "Release" mode.
+
+Then, click on the "Build" entry in the menu (red number 2), which opens a new menu, and then choose the "Build Solution" entry (red number 3). Visual Studio will now build CT2 and all of its components. This may take some time depending on the power of your computer.
+
+Finally, when the bild has been finished, you can start your self-build CT2 using the green start icon (red number 4).
+
