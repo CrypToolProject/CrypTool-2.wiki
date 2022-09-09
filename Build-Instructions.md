@@ -32,5 +32,5 @@ First, click on the "Debug" text (red number 1) to change between "Debug" mode a
 
 Then, click on the "Build" entry in the menu (red number 2), which opens a new menu, and then choose the "Build Solution" entry (red number 3). Visual Studio will now build CT2 and all of its components. This may take some time depending on the power of your computer.
 
-Finally, when the bild has been finished, you can start your self-build CT2 using the green start icon (red number 4).
+Finally, when the build has been finished, you can start your self-build CT2 using the green start icon (red number 4).
 
