@@ -12,12 +12,13 @@ Additionally it should be used as a platform for sharing information between the
 
 If you just start developing something for this project, you probably have a lot of questions how you should do this or that. That's why we put together some How-Tos and some guidelines. Naturally you'll start by installing a Git client and trying to checkout our sources. All information in order to do so, you are going to find in our Plugin Developer Manual, see below. Also, we created a developer video series which demonstrates in small sample videos how to implement new components for CrypTool 2.
 
-* [https://www.youtube.com/playlist?list=PLMuvAbyIl0PTTfPE2VhJ9PZ6qlOG0MMaX] -- A video series on CrypTool 2 development
-* [https://www.cryptool.org/en/ct2-documentation How to start] -- Brief introduction
-* [source:/trunk/Documentation/PluginHowTo/HowToDeveloper.pdf Plugin Developer Manual] -- describes in detail how to retrieve the source code and create a new plugin
-* [[HowToDevChecklist|Plugin Developer checklist]] -- most important things that really should be done before starting developing
-* [source:"/trunk/Documentation/CrypPluginTemplate/CrypTool 2 Plugin.zip" CrypTool Plugin Template] -- for use with Visual Studio 2019 ([source:/trunk/Documentation/CrypPluginTemplate/readme.txt Readme])
-* [[Compendium|Developer compendium]] with terms and definitions
+* CrypTool 2 Development
+** [[Build Instructions]] -- How to clone and build your own CT2
+** [[Developer-HowTo]] -- Describes in detail how to create a new plugin
+** [[HowToDevChecklist|Plugin Developer checklist]] -- Most important things that really should be done before starting developing
+** [https://www.youtube.com/playlist?list=PLMuvAbyIl0PTTfPE2VhJ9PZ6qlOG0MMaX] -- A YouTube video series on CrypTool 2 development
+** [[Compendium|Developer compendium]] with terms and definitions
+
 * Plugin Howtos:
 ** Understand the [[IPluginHints|IPlugin Interface]]
 ** How to define the [[AttributeUsage|Plugin Attributes]]
