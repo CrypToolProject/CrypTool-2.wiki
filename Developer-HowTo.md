@@ -23,7 +23,7 @@ Before you can start implementing a new plugin, you will need to download the Cr
 
 The template can be installed by (todo: write installation guide for template)
 
-## Plugin / Component Implementation
+## 2. Plugin / Component Implementation
 
 In this chapter we provide step-by-step instructions for implementing your own CrypTool 2 plugin. We shall assume that you have already retrieved the CrypTool 2 source code from the GitHub repository, set up Visual Studio or Visual Studio Community to build CrypTool 2, and you have placed
 the plugin template in the right place.
