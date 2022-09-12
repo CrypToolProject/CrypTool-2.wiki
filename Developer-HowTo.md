@@ -42,4 +42,41 @@ As the project basics are already correctly set up in the template, you should n
 
 Figure 2.2: Items of a new plugin project
 
+### 2.2 Adapt the plugin skeleton
+If you look into the two C# source files (Figure 2.2), you will notice a lot of comments marked with the keyword HOWTO. These are hints as to what you should change in order to adapt the plugin skeleton to your custom implementation. Most HOWTO hints are self-explanatory and thus we won’t discuss them all.
+
+### 2.3 Defining the attributes of the Caesar class
+The next thing we will do in our example Caesar.cs is define the attributes of our class. These attributes are used to provide necessary information for the CrypTool 2 environment. If they are not properly defined, your plugin won’t show up in the application user interface, even if everything else is implemented correctly.
+
+Attributes are used for declarative programming and provide metadata that can be added to the existing .NET metadata. CrypTool 2 provides a set of custom attributes that are used to mark the different parts of your plugin. These attributes should be defined right before the class declaration
+
+#### 2.3.1 The [Author] attribute
+The [Author] attribute is optional, meaning that we are not required to define it. The attribute can be used to provide additional information about the plugin developer (or developers, as the case may be). This information will appear in the TaskPane. We will define the attribute to demonstrate how it should look in case you want to use it in your plugin.
+
+![The definition for the [Author] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/image/the_definition_for_the_author_attribute.jpg)
+
+Figure 2.3: The definition for the [Author] attribute
+
+All of these elements are optional and may be null:
+* Author — the name of the plugin developer.
+* Email — the email address of the plugin developer, should he or she wish to be available for
+contact.
+* Institute — the organization, company or university with which the developer is affiliated.
+* URL — the website of the developer or of his or her institution.
+
+#### 2.3.2 The [PluginInfo] attribute
+
+The [PluginInfo] attribute provides necessary information about the plugin, and is therefore mandatory. The information defined in this attribute appears in the caption and tool tip window. The attribute is defined as follows:
+
+![Multilingual definition of [PluginInfo] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/image/multilingual_definition_of_pluginInfo_attribute.jpg)
+
+Figure 2.4: Multilingual definition of [PluginInfo] attribute
+
+This attribute has the following parameters:
+* Resource File — the namespace and class name of an associated resource file .resx. This element is optional and used only if the plugin provides multilingual strings (see also Section 3).
+* Caption — the name of the plugin, or, if using a resource file, the name of the field in the file with the caption data. This element is mandatory.
+* ToolTip — a description of the plugin, or, if using a resource file, the name of the field in the resource file with the tooltip data. This element may be null.
+* DescriptionURL — the local path of the user documentation file (XML file, see Section 4). This element may be null.
+* Icons — an array of strings to define all the paths of the icons used in the plugin (i.e. the plugin icon described in Section 2.4). This element may be null.
+
 
