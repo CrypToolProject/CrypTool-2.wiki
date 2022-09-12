@@ -53,7 +53,7 @@ Attributes are used for declarative programming and provide metadata that can be
 #### 2.3.1 The [Author] attribute
 The [Author] attribute is optional, meaning that we are not required to define it. The attribute can be used to provide additional information about the plugin developer (or developers, as the case may be). This information will appear in the TaskPane. We will define the attribute to demonstrate how it should look in case you want to use it in your plugin.
 
-![The definition for the [Author] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/image/the_definition_for_the_author_attribute.jpg)
+![The definition for the [Author] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/the_definition_for_the_author_attribute.jpg)
 
 Figure 2.3: The definition for the [Author] attribute
 
@@ -68,7 +68,7 @@ contact.
 
 The [PluginInfo] attribute provides necessary information about the plugin, and is therefore mandatory. The information defined in this attribute appears in the caption and tool tip window. The attribute is defined as follows:
 
-![Multilingual definition of [PluginInfo] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/image/multilingual_definition_of_pluginInfo_attribute.jpg)
+![Multilingual definition of [PluginInfo] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/multilingual_definition_of_pluginInfo_attribute.jpg)
 
 Figure 2.4: Multilingual definition of [PluginInfo] attribute
 
@@ -79,4 +79,58 @@ This attribute has the following parameters:
 * DescriptionURL — the local path of the user documentation file (XML file, see Section 4). This element may be null.
 * Icons — an array of strings to define all the paths of the icons used in the plugin (i.e. the plugin icon described in Section 2.4). This element may be null.
 
+For your first plugin, it’s recommended to skip the resource file and use English strings for Caption and ToolTip. If you’re ready to add multi-language support to your plugin, take a look at Section 3.
+
+The DescriptionURL element defines the location path of the user documentation file (custom XML format), e.g. "assemblyname/path/filename.xml". Take a look at Section 4 to see how to create a documentation file.
+
+The Icons parameter is an array of strings and should be provided in format: new[] { "assemblyname/path/filename.png" }
+
+Don’t forget to add all files to your project in Visual Studio. See Section 2.4 how to do this.
+
+#### 2.3.3 Set algorithm category
+
+In the CrypTool 2 user interface plugins are grouped by their algorithm category, for example hash function, symmetric cipher, and so on. To set the category, you must specifiy the attribute [ComponentCategory]. Multiple categories are allowed.
+
+```C#
+[ComponentCategory(ComponentCategory.CiphersClassic)]
+public class ExamplePluginCT2 : ICrypComponent
+{ 
+   // implementation of the class
+}
+```
+
+#### 2.3.4 Adding parameters to the CaesarSettings class
+
+If your component provides user-configurable parameters, you can set them up in the settings class derived from ISetting. This comprises text input fields, number fields, combo boxes, radio buttons and so on. Take a look at CaesarSettings.cs to see some examples for user-configurable parameters.
+
+If you don’t want to provide any parameters, delete the class and return null for the Settings property:
+
+```C#
+public ISettings Settings
+{
+   get { return null ; }
+}
+```
+
+### 2.4 Add an icon file
+
+Your component is represented in the CrypTool 2 user interface by an icon. You should add a custom icon file, but if you don’t, the template uses a generic default one.
+
+The proper image size is 40x40 pixels, but since the image will be rescaled if necessary, any size is technically acceptable. Once you have saved your icon, you should add it directly to the project or to a subdirectory with it. Right-click on your plugin project or any subfolder and select Add --> Existing Item.
+
+![Adding an existing item](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/adding_an_existing_item.jpg)
+
+Figure 2.5: Adding an existing item
+
+Choose Image Files as the file type and select your newly-created icon for your plugin.
+
+![Selecting the image file](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/selecting_the_image_file.jpg)
+
+Figure 2.6: Selecting the image file
+
+It’s necessary to set the icon file as a Resource in the file properties. Right-click on your icon file, click Properties and set the Build Action to Resource.
+
+![Go to Properties, select Build Action to Resource](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/go_to_properties_select_build_action_to_Resource.jpg)
+
+Figure 2.7: Go to Properties, select Build Action to Resource
 
