@@ -7,17 +7,17 @@ In this first chapter we will describe all steps necessary in order to compile C
 * Accessing and downloading the source code with git
 * Compiling the latest version of the source code
 
-### 1.1 Prerequisites
+### 1.1. Prerequisites
 Since CrypTool 2 is based on Microsoft .NET, you will need a Microsoft Windows environment. (Currently no plans exist for porting this project to Mono or other platforms.)  We have successfully tested with Windows 7, Windows 8, Windows 10, and Windows 11.
 
 Since you are reading the developer guidelines, you probably want to develop something.  Hence, you will need a development environment. In order to compile our sources you need Microsoft Visual Studio or the free Microsoft Visual Studio Community Edition.  Make sure to always install the latest service packs for Visual Studio.
 
 In order to run or compile our source code you will need at least the Microsoft .NET. Usually the installation of Visual Studio also installs the .NET framework, but if you do not have the latest version, you can get it for free from Microsoft’s website. Once the framework has been installed, your development environment should be ready for our source code.
 
-### 1.2 Clone the GitHub repository
+### 1.2. Clone the GitHub repository
 Please read the [Build instructions](https://github.com/CrypToolProject/CrypTool-2/wiki/Build-Instructions) how to clone and build your own CT2.
 
-### 1.3 Download the plugin template
+### 1.3. Download the plugin template
 
 Before you can start implementing a new plugin, you will need to download the CrypTool 2 plugin template. The most current version of this template is located in our CrypTool 2 repository, and can be downloaded here: (todo: add new template). 
 
@@ -28,7 +28,7 @@ The template can be installed by (todo: write installation guide for template)
 In this chapter we provide step-by-step instructions for implementing your own CrypTool 2 plugin. We shall assume that you have already retrieved the CrypTool 2 source code from the GitHub repository, set up Visual Studio or Visual Studio Community to build CrypTool 2, and you have placed
 the plugin template in the right place.
 
-### 2.1 Create a new project
+### 2.1. Create a new project
 
 Open the CrypTool 2 solution, right click in the solution explorer on CrypPlugins and select Add --> New Project. In the dialog window, select Visual C# --> CrypTool 2 Plugin as project template and enter a unique name for your new plugin project (such as Caesar in our case). The next step is crucial to ensure that your plugin will compile and run correctly: select the subdirectory CrypPluginsExperimental\ as the location of your project:
 
@@ -42,15 +42,15 @@ As the project basics are already correctly set up in the template, you should n
 
 Figure 2.2: Items of a new plugin project
 
-### 2.2 Adapt the plugin skeleton
+### 2.2. Adapt the plugin skeleton
 If you look into the two C# source files (Figure 2.2), you will notice a lot of comments marked with the keyword HOWTO. These are hints as to what you should change in order to adapt the plugin skeleton to your custom implementation. Most HOWTO hints are self-explanatory and thus we won’t discuss them all.
 
-### 2.3 Defining the attributes of the Caesar class
+### 2.3. Defining the attributes of the Caesar class
 The next thing we will do in our example Caesar.cs is define the attributes of our class. These attributes are used to provide necessary information for the CrypTool 2 environment. If they are not properly defined, your plugin won’t show up in the application user interface, even if everything else is implemented correctly.
 
 Attributes are used for declarative programming and provide metadata that can be added to the existing .NET metadata. CrypTool 2 provides a set of custom attributes that are used to mark the different parts of your plugin. These attributes should be defined right before the class declaration
 
-#### 2.3.1 The [Author] attribute
+#### 2.3.1. The [Author] attribute
 The [Author] attribute is optional, meaning that we are not required to define it. The attribute can be used to provide additional information about the plugin developer (or developers, as the case may be). This information will appear in the TaskPane. We will define the attribute to demonstrate how it should look in case you want to use it in your plugin.
 
 ![The definition for the [Author] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/the_definition_for_the_author_attribute.jpg)
@@ -64,7 +64,7 @@ contact.
 * Institute — the organization, company or university with which the developer is affiliated.
 * URL — the website of the developer or of his or her institution.
 
-#### 2.3.2 The [PluginInfo] attribute
+#### 2.3.2. The [PluginInfo] attribute
 
 The [PluginInfo] attribute provides necessary information about the plugin, and is therefore mandatory. The information defined in this attribute appears in the caption and tool tip window. The attribute is defined as follows:
 
@@ -87,7 +87,7 @@ The Icons parameter is an array of strings and should be provided in format: new
 
 Don’t forget to add all files to your project in Visual Studio. See Section 2.4 how to do this.
 
-#### 2.3.3 Set algorithm category
+#### 2.3.3. Set algorithm category
 
 In the CrypTool 2 user interface plugins are grouped by their algorithm category, for example hash function, symmetric cipher, and so on. To set the category, you must specifiy the attribute [ComponentCategory]. Multiple categories are allowed.
 
@@ -99,7 +99,7 @@ public class ExamplePluginCT2 : ICrypComponent
 }
 ```
 
-#### 2.3.4 Adding parameters to the CaesarSettings class
+#### 2.3.4. Adding parameters to the CaesarSettings class
 
 If your component provides user-configurable parameters, you can set them up in the settings class derived from ISetting. This comprises text input fields, number fields, combo boxes, radio buttons and so on. Take a look at CaesarSettings.cs to see some examples for user-configurable parameters.
 
@@ -112,7 +112,7 @@ public ISettings Settings
 }
 ```
 
-### 2.4 Add an icon file
+### 2.4. Add an icon file
 
 Your component is represented in the CrypTool 2 user interface by an icon. You should add a custom icon file, but if you don’t, the template uses a generic default one.
 
@@ -134,7 +134,7 @@ It’s necessary to set the icon file as a Resource in the file properties. Righ
 
 Figure 2.7: Go to Properties, select Build Action to Resource
 
-### 2.5 Input and output connectors
+### 2.5. Input and output connectors
 
 Next we will define some class properties to be used as data input and output connectors of the component. Each property is defined by a [PropertyInfo] attribute:
 
@@ -185,7 +185,7 @@ public ICryptoolStream OutputData
 }
 ```
 
-## 2.6 Implement your algorithm
+## 2.6. Implement your algorithm
 
 Algorithmic processing should be done in the Execute() function. Here’s a boilerplate example of how it could look like (example simplified for demonstration purposes):
 
@@ -217,3 +217,33 @@ public void Execute()
   }
 }
 ```
+
+You must announce all changes to output properties by calling OnPropertyChanged with the correct property name. This step is crucial to correctly pass output data to other components.
+
+You should set the progress of an execution by calling ProgressChanged. You may use interim progress updates for long-running computations in a loop.
+
+You may use GuiLogMessage to show errors, warnings or informational messages to the user.
+
+![Example log](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/example_log.jpg)
+
+Figure 2.8: Example log
+
+## 2.7. Create a CrypTool 2 template
+
+Each plugin should have an associated workflow file to show the algorithm in action in CrypTool 2, which is called a "template". These workflow files are saved as CrypTool Workspace Manager files with file extension .cwm. You can view the example files from other plugins by opening any of the files in the Templates\ folder with CrypTool 2. Figure 2.8 shows an example template. You should provide such a template .cwm file to demonstrate a typical use case of your plugin. Please place it into the Templates\ folder and make sure to commit the file to the git repository.
+
+![Example template](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/example_template.jpg)
+
+Figure 2.9: Example template for the Caesar cipher
+
+## 3. Internationalization
+
+If you’d like to know how to add multi-language support to your component, please read [Internationalization](https://github.com/CrypToolProject/CrypTool-2/wiki/Internationalization).
+
+## 4. Documentation
+If you’d like to know how to provide a user documentation file (custom XML format), please see our Wiki: , please read [Documentation](https://github.com/CrypToolProject/CrypTool-2/wiki/Documentation).
+
+## 5. YouTube Developer Videos
+We have a set of developer videos on YouTube, which also demonstrate how to create your own plugin for CrypTool 2. The complete playlist is available here. 
+
+Your feedback is very important to us. If you have any questions, concerns or suggestions for improvement, please contact us at [Contact us](https://www.cryptool.org/en/contact)
