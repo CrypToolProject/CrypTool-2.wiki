@@ -134,3 +134,86 @@ It’s necessary to set the icon file as a Resource in the file properties. Righ
 
 Figure 2.7: Go to Properties, select Build Action to Resource
 
+### 2.5 Input and output connectors
+
+Next we will define some class properties to be used as data input and output connectors of the component. Each property is defined by a [PropertyInfo] attribute:
+
+* direction — defines whether this property is an input or output property:
+	* Direction.Input
+	* Direction.Output
+* caption — a short caption of the data property shown in the editor. May be either a text or a key referring to a multilingual resource file (see Section 3).
+* tooltip — similar as a caption, but more descriptive. May be either a text or a key referring to
+a multilingual resource file.
+* mandatory — this flag determines whether an input must be attached by the user to use the plugin. If set to true, an input connection will be required or else the plugin will not be executed in the workflow chain. If set to false, connecting an input is optional. As this only applies to input properties, if the direction has been set to Direction.Output, this flag will be ignored.
+
+Here is an example:
+
+```C#
+[PropertyInfo(Direction.InputData , "Text input ", "Input a string to be processed by the Caesar cipher", false )]
+public string InputString
+{
+  get;
+  set;
+}
+```
+
+The output data property (which handles the input data after it has been encrypted or decrypted) may look as follows. CrypTool 2 does not require implementing set methods for output properties, as they will never be called from outside the plugin (it won’t hurt, though).
+
+```C#
+[PropertyInfo(Direction.OutputData , "Text output", "The string after processing with the Caesar cipher", false )]
+public string OutputString
+{
+  get;
+  set;
+}
+```
+
+You can basically use any data type. If your component deals with potentially large amounts of binary data, you may want to use the ICryptoolStream data type instead of byte[]. You will need to include the namespace Cryptool.PluginBase.IO. Here’s an example how to use ICryptoolStream for an output property:
+
+```C#
+[PropertyInfo(Direction.OutputData, "CryptoolStream output", "The raw CryptoolStream data after processing with the Caesar cipher", false)]
+public ICryptoolStream OutputData
+{
+  get
+  {
+    if (OutputString != null )
+    {
+      return new CStreamWriter( Encoding.UTF8.GetBytes(OutputString));
+    }
+    return null;
+  }
+}
+```
+
+## 2.6 Implement your algorithm
+
+Algorithmic processing should be done in the Execute() function. Here’s a boilerplate example of how it could look like (example simplified for demonstration purposes):
+
+```C#
+public void Execute()
+{
+  if (string.IsNullOrEmpty( InputString ))
+  {
+    return;
+  }
+  try
+  {
+    ProgressChanged (0, 100); // set progress bar to 0%
+    if(settings.Action == CaesarMode.Encrypt)
+    {
+      OutputString = Encrypt(InputString);
+    }
+    else
+    {
+      OutputString = Decrypt(InputString);
+    }
+    ProgressChanged(100, 100) ; // set progress bar to 100%
+    OnPropertyChanged("OutputString"); // push output to editor
+  }
+  catch(Exception ex)
+  {
+    // log error to CrypTool 2 log
+    GuiLogMessage(string.Format("Failure: {0}", ex. Message), NotificationLevel.Error);
+  }
+}
+```
