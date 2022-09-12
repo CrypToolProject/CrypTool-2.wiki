@@ -246,4 +246,6 @@ If you’d like to know how to provide a user documentation file (custom XML for
 ## 5. YouTube Developer Videos
 We have a set of developer videos on YouTube, which also demonstrate how to create your own plugin for CrypTool 2. The complete playlist is available here: [CrypTool 2 Development – Create your own CrypTool 2 Components](https://www.youtube.com/playlist?list=PLMuvAbyIl0PTTfPE2VhJ9PZ6qlOG0MMaX)
 
+## 6. Feedback
+
 Your feedback is very important to us. If you have any questions, concerns or suggestions for improvement, please contact us at [Contact us](https://www.cryptool.org/en/contact)
