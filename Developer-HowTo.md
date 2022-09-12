@@ -187,7 +187,7 @@ public ICryptoolStream OutputData
 
 ## 2.6. Implement your algorithm
 
-Algorithmic processing should be done in the Execute() function. Here’s a boilerplate example of how it could look like (example simplified for demonstration purposes):
+Algorithmic processing should be done in the Execute() method. Here’s a boilerplate example of how it could look like (example simplified for demonstration purposes):
 
 ```C#
 public void Execute()
