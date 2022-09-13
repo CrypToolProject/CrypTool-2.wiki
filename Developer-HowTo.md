@@ -107,7 +107,7 @@ public class ExamplePluginCT2 : ICrypComponent
 }
 ```
 
-#### 2.4. Adding parameters to the CaesarSettings class
+### 2.4. Adding parameters to the CaesarSettings class
 
 If your component provides user-configurable parameters (settings), you can set them up in the settings class derived from ISetting. This comprises text input fields, number fields, combo boxes, radio buttons and so on. Take a look at _CaesarSettings.cs_ to see some examples for user-configurable parameters.
 
