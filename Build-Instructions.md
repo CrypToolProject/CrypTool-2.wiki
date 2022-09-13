@@ -2,6 +2,8 @@
 
 This document describes how you can clone and build your own CrypTool 2 (CT2). CT2 is a windows software, so you can only use (and should build) it on Windows.
 
+If you want to develop your own CT2 plugins and components, please read the [Developer HowTo](https://github.com/CrypToolProject/CrypTool-2/wiki/Developer-HowTo).
+
 ## Prerequisites
 
 You need the following software:
