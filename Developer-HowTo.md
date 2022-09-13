@@ -250,4 +250,4 @@ We have a set of developer videos on YouTube, which also demonstrate how to crea
 
 ## 6. Feedback
 
-Your feedback is very important to us. If you have any questions, concerns or suggestions for improvement, please contact us at [Contact us](https://www.cryptool.org/en/contact)
+Your feedback is very important to us. If you have any questions, concerns or suggestions for improvement, please contact us at [Contact us](https://www.cryptool.org/en/contact).
