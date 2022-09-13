@@ -95,7 +95,7 @@ Don’t forget to add all external files (e.g. icon image files) to your project
 
 #### 2.3.3. The [ComponentCategory] attribute
 
-In the CrypTool 2 user interface plugins are grouped by their algorithm category, for example hash function, symmetric cipher, and so on. To set the category, you must specifiy the attribute [ComponentCategory]. Multiple categories are allowed.
+In the CrypTool 2 user interface components are grouped by their algorithm category, for example hash function, symmetric cipher, and so on. To set the category, you must specifiy the attribute [ComponentCategory].
 
 ```C#
 [ComponentCategory(ComponentCategory.CiphersClassic)]
@@ -107,34 +107,34 @@ public class ExamplePluginCT2 : ICrypComponent
 
 #### 2.4. Adding parameters to the CaesarSettings class
 
-If your component provides user-configurable parameters, you can set them up in the settings class derived from ISetting. This comprises text input fields, number fields, combo boxes, radio buttons and so on. Take a look at CaesarSettings.cs to see some examples for user-configurable parameters.
+If your component provides user-configurable parameters (settings), you can set them up in the settings class derived from ISetting. This comprises text input fields, number fields, combo boxes, radio buttons and so on. Take a look at _CaesarSettings.cs_ to see some examples for user-configurable parameters.
 
 If you don’t want to provide any parameters, delete the class and return null for the Settings property:
 
 ```C#
 public ISettings Settings
 {
-   get { return null ; }
+   get { return null; }
 }
 ```
 
 ### 2.5. Add an icon file
 
-Your component is represented in the CrypTool 2 user interface by an icon. You should add a custom icon file, but if you don’t, the template uses a generic default one.
+Your component is represented in CT2 in the components list of the WorkspaceManager (graphical editor) by an icon. You should add a custom icon file that represents the function of your component well.
 
-The proper image size is 40x40 pixels, but since the image will be rescaled if necessary, any size is technically acceptable. Once you have saved your icon, you should add it directly to the project or to a subdirectory with it. Right-click on your plugin project or any subfolder and select Add → Existing Item.
+The image file must be quadratic and any resolution is technically acceptable. Once you have saved your icon, you should add it directly to the project or to a subdirectory within it. Right-click on your plugin project or any subfolder and select _Add → Existing Item_.
 
 ![Adding an existing item](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/adding_an_existing_item.jpg)
 
 Figure 2.5: Adding an existing item
 
-Choose Image Files as the file type and select your newly-created icon for your plugin.
+Choose _Image Files_ as the file type and select your newly-created icon for your component.
 
 ![Selecting the image file](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/selecting_the_image_file.jpg)
 
 Figure 2.6: Selecting the image file
 
-It’s necessary to set the icon file as a Resource in the file properties. Right-click on your icon file, click Properties and set the Build Action to Resource.
+It is necessary to set the icon file as a resource in the file properties. Right-click on your icon file, click _Properties_ and set the _Build Action_ to _Resource_.
 
 ![Go to Properties, select Build Action to Resource](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/go_to_properties_select_build_action_to_Resource.jpg)
 
