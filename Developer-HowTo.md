@@ -27,7 +27,9 @@ The template can be installed by (todo: write installation guide for template)
 
 ## 2. Plugin and component implementation
 
-This chapter provides step-by-step instructions for implementing your own CrypTool 2 plugin and component. We assume that you have already retrieved the CrypTool 2 source code from the GitHub repository, set up Visual Studio or Visual Studio Community to build CT2, and you have installed the plugin template in the right place, as described in the previous chapter.
+This chapter provides step-by-step instructions for implementing your own CrypTool 2 plugin and component(s). A _plugin_ is a .NET assembly file (dll) containing one or more CT2 components. A CT2 component is a C# class that derives from _ICrypComponent_.
+
+We assume that you have already retrieved the CrypTool 2 source code from the GitHub repository, set up Visual Studio or Visual Studio Community to build CT2, and you have installed the plugin template in the right place, as described in the previous chapter.
 
 ### 2.1. Create a new project
 
@@ -142,20 +144,17 @@ Figure 2.7: Go to Properties, select Build Action to Resource
 
 ### 2.6. Input and output connectors
 
-Next we will define some class properties to be used as data input and output connectors of the component. Each property is defined by a [PropertyInfo] attribute:
+Next, we will define some class properties to be used as data input and output connectors of the component. Each property is defined by a [PropertyInfo] attribute:
 
-* direction — defines whether this property is an input or output property:
-	* Direction.Input
-	* Direction.Output
-* caption — a short caption of the data property shown in the editor. May be either a text or a key referring to a multilingual resource file (see Section 3).
-* tooltip — similar as a caption, but more descriptive. May be either a text or a key referring to
-a multilingual resource file.
-* mandatory — this flag determines whether an input must be attached by the user to use the plugin. If set to true, an input connection will be required or else the plugin will not be executed in the workflow chain. If set to false, connecting an input is optional. As this only applies to input properties, if the direction has been set to Direction.Output, this flag will be ignored.
+* direction — defines whether this property is an input (Direction.Input) or output (Direction.Output) property:
+* caption — a short caption of the data property shown in the editor. May be either a text or a key referring to a multilingual resource file (see Chapter 3).
+* tooltip — similar as a caption, but more descriptive. May be either a text or a key referring to a multilingual resource file.
+* mandatory — this flag determines whether an input must be attached by the user to use the component. If set to _true_, an input connection is required or else the component will not be executed in the used workspace. If set to _false_, connecting an input is optional. As this only applies to input properties, if the direction has been set to _Direction.Output_, this flag will be ignored.
 
 Here is an example:
 
 ```C#
-[PropertyInfo(Direction.InputData , "Text input ", "Input a string to be processed by the Caesar cipher", false )]
+[PropertyInfo(Direction.InputData, "Text input ", "Input a string to be processed by the Caesar cipher", false )]
 public string InputString
 {
   get;
@@ -163,21 +162,21 @@ public string InputString
 }
 ```
 
-The output data property (which handles the input data after it has been encrypted or decrypted) may look as follows. CrypTool 2 does not require implementing set methods for output properties, as they will never be called from outside the plugin (it won’t hurt, though).
+An output data property is used to output data in the component. CrypTool 2 does not require implementing public set methods for output properties, as they will never be called from outside the component. Therefore, they can be private.
 
 ```C#
 [PropertyInfo(Direction.OutputData , "Text output", "The string after processing with the Caesar cipher", false )]
 public string OutputString
 {
   get;
-  set;
+  private set;
 }
 ```
 
-You can basically use any data type. If your component deals with potentially large amounts of binary data, you may want to use the ICryptoolStream data type instead of byte[]. You will need to include the namespace Cryptool.PluginBase.IO. Here’s an example how to use ICryptoolStream for an output property:
+You can basically use any data type. If your component deals with potentially large amounts of binary data, you should use the _ICrypToolStream_ data type instead of _byte[]_. You will need to include the namespace _CrypTool.PluginBase.IO_. Here’s an example how to use _ICrypToolStream_ for an output property:
 
 ```C#
-[PropertyInfo(Direction.OutputData, "CryptoolStream output", "The raw CryptoolStream data after processing with the Caesar cipher", false)]
+[PropertyInfo(Direction.OutputData, "CrypToolStream output", "The raw CrypToolStream data after processing with the Caesar cipher", false)]
 public ICryptoolStream OutputData
 {
   get
@@ -193,12 +192,12 @@ public ICryptoolStream OutputData
 
 ## 2.7. Implement your algorithm
 
-Algorithmic processing should be done in the Execute() method. Here’s a boilerplate example of how it could look like (example simplified for demonstration purposes):
+Algorithmic processing should be done in the _Execute()_ method. Here is a simplified example of how it could look like:
 
 ```C#
 public void Execute()
 {
-  if (string.IsNullOrEmpty( InputString ))
+  if (string.IsNullOrEmpty(InputString))
   {
     return;
   }
@@ -213,7 +212,7 @@ public void Execute()
     {
       OutputString = Decrypt(InputString);
     }
-    ProgressChanged(100, 100) ; // set progress bar to 100%
+    ProgressChanged(100, 100); // set progress bar to 100%
     OnPropertyChanged("OutputString"); // push output to editor
   }
   catch(Exception ex)
@@ -224,11 +223,11 @@ public void Execute()
 }
 ```
 
-You must announce all changes to output properties by calling OnPropertyChanged with the correct property name. This step is crucial to correctly pass output data to other components.
+You must announce all changes to output properties by calling _OnPropertyChanged_ with the correct property name. This step is needed to correctly pass output data to other components.
 
-You should set the progress of an execution by calling ProgressChanged. You may use interim progress updates for long-running computations in a loop.
+You should set the progress of an execution by calling _ProgressChanged_. You may use interim progress updates for long-running computations in a loop.
 
-You may use GuiLogMessage to show errors, warnings or informational messages to the user.
+You may use _GuiLogMessage_ to show errors, warnings, informational, or debug messages to the user.
 
 ![Example log](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/example_log.jpg)
 
@@ -236,24 +235,24 @@ Figure 2.8: Example log
 
 ## 2.8. Create a CrypTool 2 template
 
-Each plugin should have an associated workflow file to show the algorithm in action in CrypTool 2, which is called a "template". These workflow files are saved as CrypTool Workspace Manager files with file extension .cwm. You can view the example files from other plugins by opening any of the files in the Templates\ folder with CrypTool 2. Figure 2.8 shows an example template. You should provide such a template .cwm file to demonstrate a typical use case of your plugin. Please place it into the Templates\ folder and make sure to commit the file to the git repository.
+Each component should have an associated workspace file (called _template_) to show the algorithm in action. These template files are saved as CrypTool Workspace Manager files with file extension .cwm. Additionally, a template needs a descriptive XML file and an icon file. You can view the example files from other components by opening any of the files in the _Templates_ subfolders. Figure 2.8 shows an example template. You should provide such a template .cwm file (+ XML and icon) to demonstrate a typical use case of your component. Please place it into the corresponding _Templates_ subfolder.
 
 ![Example template](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/example_template.jpg)
 
-todo: describe what we WANT in every template, e.g. memo field, multi language (at minimum English), "nice" layout of lines, etc.
-
 Figure 2.9: Example template for the Caesar cipher
+
+todo: describe what we WANT in every template, e.g. memo field, multi language (at minimum English), "nice" layout of lines, etc.
 
 ## 3. Internationalization
 
-If you’d like to know how to add multi-language support to your component, please read [Internationalization](https://github.com/CrypToolProject/CrypTool-2/wiki/Internationalization).
+If you like to know how to add multi-language support to your component, please read [Internationalization](https://github.com/CrypToolProject/CrypTool-2/wiki/Internationalization).
 
 ## 4. Documentation
-If you’d like to know how to provide a user documentation file (custom XML format), please read [Documentation](https://github.com/CrypToolProject/CrypTool-2/wiki/Documentation).
+If you like to know how to provide a user documentation file (custom XML format), please read [Documentation](https://github.com/CrypToolProject/CrypTool-2/wiki/Documentation).
 
 ## 5. YouTube Developer Videos
-We have a set of developer videos on YouTube, which also demonstrate how to create your own plugin for CrypTool 2. The complete playlist is available here: [CrypTool 2 Development – Create your own CrypTool 2 Components](https://www.youtube.com/playlist?list=PLMuvAbyIl0PTTfPE2VhJ9PZ6qlOG0MMaX)
+We have a set of developer videos on YouTube, which also demonstrate how to create your own plugin and components for CrypTool 2. The complete playlist is available here: [CrypTool 2 Development – Create your own CrypTool 2 Components](https://www.youtube.com/playlist?list=PLMuvAbyIl0PTTfPE2VhJ9PZ6qlOG0MMaX)
 
 ## 6. Feedback
 
-Your feedback is very important to us. If you have any questions, concerns or suggestions for improvement, please contact us at [Contact us](https://www.cryptool.org/en/contact).
+Your feedback is very important to us. If you have any questions, concerns, or suggestions for improvement, please contact us at [Contact us](https://www.cryptool.org/en/contact).
