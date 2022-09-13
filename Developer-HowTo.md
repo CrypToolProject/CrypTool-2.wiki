@@ -61,33 +61,37 @@ The [Author] attribute is optional, but should be used. The attribut provides ad
 Figure 2.3: The [Author] attribute
 
 All of these elements are optional and may be null:
-* Author — the name of the component developer.
-* Email — the email address of the component developer.
-* Institute — the organization, company, or university with which the developer is affiliated.
-* URL — the website of the developer or of his or her institution.
+* author — the name of the component developer.
+* email — the email address of the component developer.
+* institute — the organization, company, or university with which the developer is affiliated.
+* url — the website of the developer or of his or her institution.
 
 #### 2.3.2. The [PluginInfo] attribute
 
-The [PluginInfo] attribute provides necessary information about the plugin, and is therefore mandatory. The information defined in this attribute appears in the caption and tool tip window. The attribute is defined as follows:
+The mandatory [PluginInfo] attribute provides necessary information about the component. The information defined in this attribute appears in the component's caption and tool tip. The attribute is defined as follows:
 
 ![Multilingual definition of [PluginInfo] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/multilingual_definition_of_pluginInfo_attribute.jpg)
 
 Figure 2.4: Multilingual definition of [PluginInfo] attribute
 
 This attribute has the following parameters:
-* Resource File — the namespace and class name of an associated resource file .resx. This element is optional and used only if the plugin provides multilingual strings (see also Section 3).
-* Caption — the name of the plugin, or, if using a resource file, the name of the field in the file with the caption data. This element is mandatory.
-* ToolTip — a description of the plugin, or, if using a resource file, the name of the field in the resource file with the tooltip data. This element may be null.
-* DescriptionURL — the local path of the user documentation file (XML file, see Section 4). This element may be null.
-* Icons — an array of strings to define all the paths of the icons used in the plugin (i.e. the plugin icon described in Section 2.4). This element may be null.
+* resourceFile — the namespace and class name of an associated resource file (.resx). This element is optional and used only if the plugin provides multilingual strings (see also Chapter 3).
+* caption — the name of the component, or, if using a resource file, the name of the entry in the resource file with the language-dependent caption data. The caption is mandatory.
+* toolTip — a description of the component, or, if using a resource file, the name of the etrny in the resource file with the language-dependent tooltip data. The tooltip may be null.
+* descriptionUrl — the local path of the user documentation file (XML file, see Chapter 4). The descriptionUrl may be null.
+* icons — an array of strings to define all the paths to the icons used in the plugin (i.e. the plugin icon described in Section 2.4).
 
-For your first plugin, it’s recommended to skip the resource file and use English strings for Caption and ToolTip. If you’re ready to add multi-language support to your plugin, take a look at Section 3.
+For your first component, it is recommended to skip the resource file and use English strings for _caption _and _toolTip_. If you are ready to add multi-language support to your plugin, take a look at Chapter 3.
 
-The DescriptionURL element defines the location path of the user documentation file (custom XML format), e.g. "assemblyname/path/filename.xml". Take a look at Section 4 to see how to create a documentation file.
+The _descriptionUrl_ element defines the online help file (custom XML format), e.g. "assemblyname/path/filename.xml". Take a look at Chapter 4 to see how to create an online documentation.
 
-The Icons parameter is an array of strings and should be provided in format: new[] { "assemblyname/path/filename.png" }
+The _icons_ parameter is an array of strings and should be provided in the format:
 
-Don’t forget to add all files to your project in Visual Studio. See Section 2.4 how to do this.
+```C#
+new[] { "assemblyname/path/filename.png" }
+```
+
+Don’t forget to add all external files (e.g. icon image files) to your project in Visual Studio. See Chapter 2.5 how to do this.
 
 #### 2.3.3. The [ComponentCategory] attribute
 
