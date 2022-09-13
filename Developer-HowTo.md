@@ -44,19 +44,21 @@ As the project basics are already correctly set up by the template, you should n
 Figure 2.2: Items of a new plugin project
 
 ### 2.2. Adapt the plugin's skeleton
-If you look into the two C# source files (Figure 2.2), you will notice a lot of comments marked with the keyword HOWTO. These are hints as to what you should change in order to adapt the plugin skeleton to your custom implementation. Most HOWTO hints are self-explanatory and thus we won’t discuss them all.
+If you look into the two C# source files (Figure 2.2), you will notice a lot of comments marked with the keyword HOWTO. These are hints as to what you should change in order to adapt the plugin's skeleton to your custom implementation. Most HOWTO hints are self-explanatory and thus we won’t discuss them all.
 
 ### 2.3. Defining the attributes of the Caesar class
-The next thing we will do in our example Caesar.cs is define the attributes of our class. These attributes are used to provide necessary information for the CrypTool 2 environment. If they are not properly defined, your plugin won’t show up in the application user interface, even if everything else is implemented correctly.
+The next step we will do in our example _Caesar.cs_ is to define the attributes of our class. These attributes are used to provide necessary information for the CrypTool 2 environment. If they are not properly defined, your component won’t show up in the application's user interface, even if everything else is implemented correctly.
 
-Attributes are used for declarative programming and provide metadata that can be added to the existing .NET metadata. CrypTool 2 provides a set of custom attributes that are used to mark the different parts of your plugin. These attributes should be defined right before the class declaration
+A detailed introduction to _attributes_ can be found in the [Attributes (C#) article of Microsoft Docs](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/attributes/). In short, attributes are used for declarative programming and provide metadata that can be added to the existing .NET metadata. 
+
+CrypTool 2 provides an own set of attributes that are used to define the different parts of your component, e.g. inputs and outputs, author, and cipher type. The following attributes are to be defined right before the class declaration.
 
 #### 2.3.1. The [Author] attribute
 The [Author] attribute is optional, meaning that we are not required to define it. The attribute can be used to provide additional information about the plugin developer (or developers, as the case may be). This information will appear in the TaskPane. We will define the attribute to demonstrate how it should look in case you want to use it in your plugin.
 
 ![The definition for the [Author] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/the_definition_for_the_author_attribute.jpg)
 
-Figure 2.3: The definition for the [Author] attribute
+Figure 2.3: The [Author] attribute
 
 All of these elements are optional and may be null:
 * Author — the name of the plugin developer.
@@ -88,7 +90,7 @@ The Icons parameter is an array of strings and should be provided in format: new
 
 Don’t forget to add all files to your project in Visual Studio. See Section 2.4 how to do this.
 
-#### 2.3.3. Set algorithm category
+#### 2.3.3. The [ComponentCategory] attribute
 
 In the CrypTool 2 user interface plugins are grouped by their algorithm category, for example hash function, symmetric cipher, and so on. To set the category, you must specifiy the attribute [ComponentCategory]. Multiple categories are allowed.
 
@@ -100,7 +102,7 @@ public class ExamplePluginCT2 : ICrypComponent
 }
 ```
 
-#### 2.3.4. Adding parameters to the CaesarSettings class
+#### 2.4. Adding parameters to the CaesarSettings class
 
 If your component provides user-configurable parameters, you can set them up in the settings class derived from ISetting. This comprises text input fields, number fields, combo boxes, radio buttons and so on. Take a look at CaesarSettings.cs to see some examples for user-configurable parameters.
 
@@ -113,7 +115,7 @@ public ISettings Settings
 }
 ```
 
-### 2.4. Add an icon file
+### 2.5. Add an icon file
 
 Your component is represented in the CrypTool 2 user interface by an icon. You should add a custom icon file, but if you don’t, the template uses a generic default one.
 
@@ -135,7 +137,7 @@ It’s necessary to set the icon file as a Resource in the file properties. Righ
 
 Figure 2.7: Go to Properties, select Build Action to Resource
 
-### 2.5. Input and output connectors
+### 2.6. Input and output connectors
 
 Next we will define some class properties to be used as data input and output connectors of the component. Each property is defined by a [PropertyInfo] attribute:
 
@@ -186,7 +188,7 @@ public ICryptoolStream OutputData
 }
 ```
 
-## 2.6. Implement your algorithm
+## 2.7. Implement your algorithm
 
 Algorithmic processing should be done in the Execute() method. Here’s a boilerplate example of how it could look like (example simplified for demonstration purposes):
 
@@ -229,7 +231,7 @@ You may use GuiLogMessage to show errors, warnings or informational messages to 
 
 Figure 2.8: Example log
 
-## 2.7. Create a CrypTool 2 template
+## 2.8. Create a CrypTool 2 template
 
 Each plugin should have an associated workflow file to show the algorithm in action in CrypTool 2, which is called a "template". These workflow files are saved as CrypTool Workspace Manager files with file extension .cwm. You can view the example files from other plugins by opening any of the files in the Templates\ folder with CrypTool 2. Figure 2.8 shows an example template. You should provide such a template .cwm file to demonstrate a typical use case of your plugin. Please place it into the Templates\ folder and make sure to commit the file to the git repository.
 
