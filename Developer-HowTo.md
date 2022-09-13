@@ -234,6 +234,8 @@ Each plugin should have an associated workflow file to show the algorithm in act
 
 ![Example template](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/example_template.jpg)
 
+todo: describe what we WANT in every template, e.g. memo field, multi language (at minimum English), "nice" layout of lines, etc.
+
 Figure 2.9: Example template for the Caesar cipher
 
 ## 3. Internationalization
