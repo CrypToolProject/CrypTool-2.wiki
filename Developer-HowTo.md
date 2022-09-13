@@ -1,11 +1,15 @@
 ## 1. Developer guidelines
-CrypTool 2 is built using .NET and the Windows Presentation Foundation (WPF). Before you can start writing code and adding to the development of the project, a few things need to be considered. To make this process easier, please read through this document and follow the instructions closely. This document exists to help get you started by showing you how CrypTool 2 plugins are built in order to successfully interact with the application core. We have tried to be very thorough, but if you encounter a problem or error that is not described here, please let us know. Not only do we want to help get you up and running, but we also want to add the appropriate information to this guide for the benefit of other future developers.
+CrypTool 2 (CT2) is built using .NET and the Windows Presentation Foundation (WPF). Here you find a few things need to be considered, before you start writing code and adding to the development of the project. To make this process easier, we invite you to read through this document.
 
-In this first chapter we will describe all steps necessary in order to compile CrypTool 2 on your own computer. This is always the first thing you need to do before you can begin developing your own plugins and extensions. The basic steps are:
+This document shows you how CrypTool 2 plugins and components are built and successfully interact with the application core.
 
-* Getting all prerequisites and installing them
-* Accessing and downloading the source code with git
-* Compiling the latest version of the source code
+In this first chapter we will describe all steps necessary in order to compile the existing CrypTool 2 on your own computer. The three basic steps are:
+
+* Getting all prerequisites (a Visual Studio and a git client) and installing them
+* Accessing and downloading the source code with git client
+* Compiling the latest CT2 version of the source code from GitHub
+
+After these steps, you can begin developing your own plugins and components.
 
 ### 1.1. Prerequisites
 Since CrypTool 2 is based on Microsoft .NET, you will need a Microsoft Windows environment. (Currently no plans exist for porting this project to Mono or other platforms.)  We have successfully tested with Windows 7, Windows 8, Windows 10, and Windows 11.
@@ -14,7 +18,7 @@ Since you are reading the developer guidelines, you probably want to develop som
 
 In order to run or compile our source code you will need at least the Microsoft .NET. Usually the installation of Visual Studio also installs the .NET framework, but if you do not have the latest version, you can get it for free from Microsoft’s website. Once the framework has been installed, your development environment should be ready for our source code.
 
-### 1.2. Clone the GitHub repository
+### 1.2. Clone the GitHub repository and build CrypTool 2
 Please read the [Build instructions](https://github.com/CrypToolProject/CrypTool-2/wiki/Build-Instructions) how to clone and build your own CT2.
 
 ### 1.3. Download the plugin template
