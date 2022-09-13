@@ -54,17 +54,16 @@ A detailed introduction to _attributes_ can be found in the [Attributes (C#) art
 CrypTool 2 provides an own set of attributes that are used to define the different parts of your component, e.g. inputs and outputs, author, and cipher type. The following attributes are to be defined right before the class declaration.
 
 #### 2.3.1. The [Author] attribute
-The [Author] attribute is optional, meaning that we are not required to define it. The attribute can be used to provide additional information about the plugin developer (or developers, as the case may be). This information will appear in the TaskPane. We will define the attribute to demonstrate how it should look in case you want to use it in your plugin.
+The [Author] attribute is optional, but should be used. The attribut provides additional information about the plugin developer(s). This information appears in the automatic generated online help of the component. Figure 2.3 shows an example [Author] attribute.
 
 ![The definition for the [Author] attribute](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/the_definition_for_the_author_attribute.jpg)
 
 Figure 2.3: The [Author] attribute
 
 All of these elements are optional and may be null:
-* Author — the name of the plugin developer.
-* Email — the email address of the plugin developer, should he or she wish to be available for
-contact.
-* Institute — the organization, company or university with which the developer is affiliated.
+* Author — the name of the component developer.
+* Email — the email address of the component developer.
+* Institute — the organization, company, or university with which the developer is affiliated.
 * URL — the website of the developer or of his or her institution.
 
 #### 2.3.2. The [PluginInfo] attribute
