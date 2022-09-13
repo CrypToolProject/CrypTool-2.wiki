@@ -1,4 +1,4 @@
-## 1. Developer Guidelines
+## 1. Developer guidelines
 CrypTool 2 is built using .NET and the Windows Presentation Foundation (WPF). Before you can start writing code and adding to the development of the project, a few things need to be considered. To make this process easier, please read through this document and follow the instructions closely. This document exists to help get you started by showing you how CrypTool 2 plugins are built in order to successfully interact with the application core. We have tried to be very thorough, but if you encounter a problem or error that is not described here, please let us know. Not only do we want to help get you up and running, but we also want to add the appropriate information to this guide for the benefit of other future developers.
 
 In this first chapter we will describe all steps necessary in order to compile CrypTool 2 on your own computer. This is always the first thing you need to do before you can begin developing your own plugins and extensions. The basic steps are:
@@ -23,7 +23,7 @@ Before you can start implementing a new plugin, you will need to download the Cr
 
 The template can be installed by (todo: write installation guide for template)
 
-## 2. Plugin / Component Implementation
+## 2. Plugin and component implementation
 
 In this chapter we provide step-by-step instructions for implementing your own CrypTool 2 plugin. We shall assume that you have already retrieved the CrypTool 2 source code from the GitHub repository, set up Visual Studio or Visual Studio Community to build CrypTool 2, and you have placed
 the plugin template in the right place.
