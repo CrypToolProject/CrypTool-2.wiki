@@ -249,8 +249,8 @@ Figure 2.9: Example template for the Caesar cipher
 
 Our requirements for a new component's template are:
 
-* A template cwm file (your created workspace) with $placeholder keys$, e.g. names and texts starting with $ and ending with $; these will be replaced based on replacements in the xml
-* A template xml file for English (and German, if possible) replacing the $placeholder keys$
+* A template cwm file (your created workspace) with _placeholder keys_, e.g. names and texts starting with $ and ending with $; these will be replaced based on replacement definitions of the corresponding template xml
+* A template xml file containing English replacement definitions (and German, if possible) replacing the _placeholder keys_
 * A template image file (png or jpg)
 * All three files (cwm, xml, image) have to have the same name (e.g. "Caesar.cwm", "Caesar.xml", "Caesar.png"); otherwise CT2 does not find the xml for the cwm file
 * The template should be "nicely" layoutted, especially the lines between components
