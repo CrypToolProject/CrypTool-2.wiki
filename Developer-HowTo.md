@@ -29,6 +29,8 @@ The template can be installed by copying the _CrypTool 2 Plugin.zip_ file into t
 %USERPROFILE%\Documents\Visual Studio 2022\Templates\ProjectTemplates\C#
 ```
 
+The template allows the easy creation of new components using a Visual Studio wizard. When used, the Wizard using the template automatically creates all necessary initial files for a new CT2 plugin and component.
+
 ## 2. Plugin and component implementation
 
 This chapter provides step-by-step instructions for implementing your own CrypTool 2 plugin and component(s). A _plugin_ is a .NET assembly file (dll) containing one or more CT2 components. A CT2 component is a C# class that derives from _ICrypComponent_.
