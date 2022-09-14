@@ -18,7 +18,7 @@ If you just start developing something for this project, you probably have a lot
 ** [[HowToDevChecklist|Plugin Developer checklist]] -- Most important things that really should be done before starting developing
 ** [https://www.youtube.com/playlist?list=PLMuvAbyIl0PTTfPE2VhJ9PZ6qlOG0MMaX] -- A YouTube video series on CrypTool 2 development
 ** [[Compendium|Developer compendium]] with terms and definitions
-** [CrypTool 2 Plugin.zip](https://www.cryptool.org/assets/ct2/CrypTool%202%20Plugin.zip) -- A project template for Visual Studio to allow easy creation of new CrypTool 2 plugins and components using the Visual Studio's wizard.
+** [[CrypTool 2 Plugin.zip|https://www.cryptool.org/assets/ct2/CrypTool%202%20Plugin.zip]] -- A csproject template for Visual Studio to allow easy creation of new CrypTool 2 plugins and components using the Visual Studio's wizard.
 
 * Plugin Howtos:
 ** Understand the [[IPluginHints|IPlugin Interface]]
