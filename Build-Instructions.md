@@ -18,7 +18,13 @@ The first step to create your own CT2 is to clone the git project. When you use 
 
 ![clone_ct2_1.png](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/clone_ct2_1.png)
 
-Then, in the new appearing TortoiseGit window enter the CT2 GitHub repository URL (https://github.com/CrypToolProject/CrypTool-2). Then press ok:
+Then, in the new appearing TortoiseGit window enter the CT2 GitHub repository URL 
+
+```
+https://github.com/CrypToolProject/CrypTool-2
+```
+
+Then press ok:
 
 ![clone_ct2_2.png](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/clone_ct2_2.png)
 
