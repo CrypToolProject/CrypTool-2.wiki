@@ -247,7 +247,14 @@ Each component should have an associated workspace file (called _template_) to s
 
 Figure 2.9: Example template for the Caesar cipher
 
-todo: describe what we WANT in every template, e.g. memo field, multi language (at minimum English), "nice" layout of lines, etc.
+Our requirements for a new component's template are:
+
+* A template cwm file (your created workspace) with $placeholder keys$, e.g. names and texts starting with $ and ending with $; these will be replaced based on replacements in the xml
+* A template xml file for English (and German, if possible) replacing the $placeholder keys$
+* A template image file (png or jpg)
+* All three files (cwm, xml, image) have to have the same name (e.g. "Caesar.cwm", "Caesar.xml", "Caesar.png"); otherwise CT2 does not find the xml for the cwm file
+* The template should be "nicely" layoutted, especially the lines between components
+* The template has to contain a memo field describing the main idea of the template and its content (e.g. description of the shown cipher)
 
 ## 3. Internationalization
 
