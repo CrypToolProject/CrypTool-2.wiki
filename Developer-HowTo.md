@@ -21,9 +21,11 @@ Please read the [Build instructions](https://github.com/CrypToolProject/CrypTool
 
 ### 1.3. Download the plugin template
 
-Before you can start implementing a new plugin, it is highly recommended to download the CrypTool 2 plugin template. The most current version of this template is located in our CrypTool 2 repository, and can be downloaded here: (todo: add new template). 
+Before you can start implementing a new plugin, it is highly recommended to download and install the CrypTool 2 plugin template. The most current version of this template is located on our Webserver: [CrypTool 2 Plugin.zip](https://www.cryptool.org/assets/ct2/CrypTool%202%20Plugin.zip).
 
-The template can be installed by (todo: write installation guide for template)
+The template can be installed by copying the zip file into the folder: 
+
+%USERPROFILE%\Documents\Visual Studio 2022\Templates\ProjectTemplates\C#
 
 ## 2. Plugin and component implementation
 
