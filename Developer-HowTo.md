@@ -21,11 +21,13 @@ Please read the [Build instructions](https://github.com/CrypToolProject/CrypTool
 
 ### 1.3. Download the plugin template
 
-Before you can start implementing a new plugin, it is highly recommended to download and install the CrypTool 2 plugin template. The most current version of this template is located on our Webserver: [CrypTool 2 Plugin.zip](https://www.cryptool.org/assets/ct2/CrypTool%202%20Plugin.zip).
+Before you can start implementing a new CT2 plugin, it is highly recommended to download and install the CrypTool 2 plugin template for Visual Studio. The most current version of this template is located on our webserver. Download it from here: [CrypTool 2 Plugin.zip](https://www.cryptool.org/assets/ct2/CrypTool%202%20Plugin.zip).
 
-The template can be installed by copying the zip file into the folder: 
+The template can be installed by copying the _CrypTool 2 Plugin.zip_ file into the folder: 
 
+```
 %USERPROFILE%\Documents\Visual Studio 2022\Templates\ProjectTemplates\C#
+```
 
 ## 2. Plugin and component implementation
 
@@ -35,13 +37,13 @@ We assume that you have already retrieved the CrypTool 2 source code from the Gi
 
 ### 2.1. Create a new project
 
-Open the CrypTool 2 solution, right click in the solution explorer on CrypPluginsExperimental and select _Add → New Project_. In the dialog window, select _Visual C# → CrypTool 2 Plugin_ as project template and enter a unique name for your new plugin project (here: _Caesar_). The next step is crucial to ensure that your plugin will compile and run correctly: Select the subdirectory _CrypPluginsExperimental\\_ as the location of your project, see Figure 2.1.
+Open the CrypTool 2 solution, right click in the solution explorer on the _CrypPlugins_ folder and select _Add → New Project_. In the dialog window, select _Visual C# → CrypTool 2 Plugin_ as project template and enter a unique name for your new plugin project (here: _Caesar_). You should choose a descriptive name for your project. The next step is crucial to ensure that your plugin will compile and run correctly: Select the subdirectory _CrypPlugins_ as the location of your project, see Figure 2.1.
 
 ![Creating a new CrypTool 2 plugin project](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/creating_a_new_plugin_project.jpg)
 
 Figure 2.1: Creating a new CrypTool 2 plugin project
 
-As the project basics are already correctly set up by the template, you should now be able to compile the new plugin and component. First of all, rename the two files in the solution explorer to something more meaningful, for example _Caesar.cs_ and _CaesarSettings.cs_. You should choose a descriptive name for your project. Do not delay this for later, since renaming the project later can become cumbersome:
+As the project basics are already correctly set up by the template, you should now be able to compile the new plugin and component.
 
 ![Items of a new plugin project](https://github.com/CrypToolProject/CrypTool-2/blob/main/documentation/images/items_of_a_new_plugin_project.jpg)
 
