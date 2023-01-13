@@ -30,7 +30,7 @@ If you just start developing something for this project, you probably have a lot
 ** How to add a standard [[CrypAnalysisViewControl|analysis visualization to your plugin]]
 ** General [[ProgrammingTips|programming tips]]
 * [[FAQ|Frequently Asked Questions]]
-** How to use [[CrypConsole|https://github.com/CrypToolProject/CrypTool-2/tree/main/CrypConsole]]
+* How to use [[CrypConsole|https://github.com/CrypToolProject/CrypTool-2/tree/main/CrypConsole]]
 
 Information for core developers and administrators (advanced):
 * How to [[UpdateCrypPluginTemplate|Update the CrypTool 2 Plugin Template for Visual Studio]]
