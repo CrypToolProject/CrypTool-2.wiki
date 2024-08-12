@@ -19,11 +19,11 @@ In order to compile our sources you need a current Microsoft Visual Studio or th
 ### 1.2. Clone the GitHub repository and build CrypTool 2
 Please read the [Build instructions](https://github.com/CrypToolProject/CrypTool-2/wiki/Build-Instructions) how to clone and build your own CT2.
 
-### 1.3. Download the plugin template
+### 1.3. Install the plugin template
 
-Before you can start implementing a new CT2 plugin, it is highly recommended to download and install the CrypTool 2 plugin template for Visual Studio. The most current version of this template is located on our webserver. Download it from here: [CrypTool 2 Plugin.zip](https://www.cryptool.org/assets/ct2/CrypTool%202%20Plugin.zip).
+Before you can start implementing a new CT2 plugin, it is highly recommended to install the CrypTool 2 plugin template for Visual Studio. The most current version of this template is located in the git repository. It is located here: [CrypPluginTemplate](https://github.com/CrypToolProject/CrypTool-2/tree/main/documentation/CrypPluginTemplate).
 
-The template can be installed by copying the _CrypTool 2 Plugin.zip_ file into the folder: 
+The template can be installed by first zipping it into a  _CrypTool 2 Plugin.zip_ and then copying the _CrypTool 2 Plugin.zip_ file into the folder: 
 
 ```
 %USERPROFILE%\Documents\Visual Studio 2022\Templates\ProjectTemplates\C#
